@@ -23,7 +23,7 @@
  * supabase-js 의 파일 목록은 판(SUPABASE_JS)에 묶여 있어 cdn.json 에 적어 둔다. 판을 올리면
  * `--cdn` 으로 다시 뽑는다(네트워크 필요). 판과 cdn.json 이 어긋나면 --check 가 막는다.
  */
-import { readFileSync, writeFileSync, readdirSync, statSync } from 'node:fs';
+import { readFileSync, writeFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { dirname, resolve, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -44,6 +44,9 @@ const NO_FONT_PRELOAD = new Set(['index.html']);
 const NEEDS_SDK = /\b(requireLogin|requireOnboarded|getSubscription)\(|import\(\s*SUPABASE_JS\s*\)|\bloadSupabase\(/;   // loadSupabase — jsdelivr 가 안 되면 다른 곳에서 받는 입구(supabase-config)
 
 const read = (p) => readFileSync(join(ROOT, p), 'utf8');
+
+// 2026-12-01 서비스 종료 — 구독자 화면과 글꼴을 지워 미리받기를 붙일 화면이 없다(ops/ 는 원래 대상 밖).
+if (!existsSync(join(ROOT, FONT_CSS.slice(1)))) { console.log('⏭ 서비스 종료(2026-12-01) — 글꼴·구독자 화면이 없어 건너뛴다'); process.exit(0); }
 
 /* ── supabase-js 판과 파일 목록 ── */
 const CONFIG = read('assets/supabase-config.js');   // 접속 정보의 정본 — 여기서 읽는다(주소를 이 파일에 다시 박지 않는다)
