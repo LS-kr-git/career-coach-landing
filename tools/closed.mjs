@@ -6,4 +6,5 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const 닫힘 = (html) => /<meta\s+name="cc-closed"/i.test(html);
-export const 닫힌파일 = (root, rel) => { try { return 닫힘(readFileSync(join(root, rel), 'utf8')); } catch { return false; } };
+// 2026-12-01 — 어드민만 남기고 나머지 화면을 지웠다. 없는 파일도 닫힌 화면으로 본다.
+export const 닫힌파일 = (root, rel) => { try { return 닫힘(readFileSync(join(root, rel), 'utf8')); } catch { return true; } };
